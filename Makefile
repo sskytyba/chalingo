@@ -1,7 +1,7 @@
 -include .env
 
-# core and identity build in parallel. Test logs are in target/surefire-reports.
-MVN := ./mvnw -B -ntp -T 2 -Dmaven.test.redirectTestOutputToFile=true
+# core, identity and mcp build in parallel. Test logs are in target/surefire-reports.
+MVN := ./mvnw -B -ntp -T 3 -Dmaven.test.redirectTestOutputToFile=true
 PNPM := corepack pnpm
 # Independent parts run at the same time.
 PARALLEL = @$(MAKE) --no-print-directory -j4
@@ -22,8 +22,8 @@ endif
 endif
 
 .PHONY: dev dev-infra dev-core dev-identity dev-web dev-mcp down \
-	test test-unit test-integration test-java test-java-unit test-web test-mcp test-ios \
-	lint lint-java lint-web lint-mcp lint-contracts ci
+	test test-unit test-integration test-java test-java-unit test-web test-ios \
+	lint lint-java lint-web lint-contracts ci
 
 ## Run. Ctrl+C stops the apps, `make down` stops the containers.
 
@@ -35,11 +35,11 @@ dev-infra:
 	docker compose up -d --wait
 
 dev-core dev-identity: export POSTGRES_PASSWORD := $(POSTGRES_PASSWORD)
-dev-core dev-identity: dev-%:
+dev-core dev-identity dev-mcp: dev-%:
 	./mvnw -q -pl services/$* spring-boot:run
 
-dev-web dev-mcp: dev-%:
-	$(PNPM) --filter $* dev
+dev-web:
+	$(PNPM) --filter web dev
 
 down:
 	docker compose down
@@ -48,11 +48,11 @@ down:
 
 # All tests except iOS: unit and integration.
 test: node_modules/.modules.yaml
-	$(PARALLEL) test-java test-web test-mcp
+	$(PARALLEL) test-java test-web
 
 # Without Docker.
 test-unit: node_modules/.modules.yaml
-	$(PARALLEL) test-java-unit test-web test-mcp
+	$(PARALLEL) test-java-unit test-web
 
 test-java-unit:
 	$(MVN) test
@@ -71,8 +71,8 @@ test-java:
 test-integration:
 	$(MVN) test -Dgroups=integration -DexcludedGroups=
 
-test-web test-mcp: test-%: node_modules/.modules.yaml
-	$(PNPM) --filter $* test
+test-web: node_modules/.modules.yaml
+	$(PNPM) --filter web test
 
 # Not part of `make test`: needs Xcode and a simulator.
 test-ios:
@@ -81,14 +81,14 @@ test-ios:
 ## Checks
 
 lint: node_modules/.modules.yaml
-	$(PARALLEL) lint-java lint-web lint-mcp lint-contracts
+	$(PARALLEL) lint-java lint-web lint-contracts
 
 # Imports between contexts and layer direction.
 lint-java:
 	$(MVN) -q test -Dgroups=architecture
 
-lint-web lint-mcp: lint-%: node_modules/.modules.yaml
-	$(PNPM) --filter $* typecheck
+lint-web: node_modules/.modules.yaml
+	$(PNPM) --filter web typecheck
 
 lint-contracts: node_modules/.modules.yaml
 	$(PNPM) --filter contracts lint
@@ -98,6 +98,6 @@ ci:
 	@$(MAKE) --no-print-directory lint
 	@$(MAKE) --no-print-directory test
 
-node_modules/.modules.yaml: pnpm-lock.yaml pnpm-workspace.yaml package.json apps/web/package.json services/mcp/package.json contracts/package.json
+node_modules/.modules.yaml: pnpm-lock.yaml pnpm-workspace.yaml package.json apps/web/package.json contracts/package.json
 	$(PNPM) install --frozen-lockfile
 	@touch $@

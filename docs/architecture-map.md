@@ -12,7 +12,7 @@ reflects_commit: "52e321d"
 
 ## Stack
 
-Versions checked in Maven Central, npm and locally on 2026-12-21. Reasons for the choice are in [ADR 0008](adr/0008-use-java-spring-typescript-and-swiftui.md).
+Versions checked in Maven Central, npm and locally on 2026-12-21. Reasons for the choice are in [ADR 0008](adr/0008-use-java-spring-typescript-and-swiftui.md) and, for MCP, [ADR 0010](adr/0010-write-mcp-server-in-java.md).
 
 | Part | Technologies |
 |---|---|
@@ -20,7 +20,7 @@ Versions checked in Maven Central, npm and locally on 2026-12-21. Reasons for th
 | Boundaries in core | Spring Modulith 2.2.0 (built against Boot 4.2.0, works with 4.2.1, verified by skeleton tests), ArchUnit 1.5.1 |
 | Sign-in | `spring-boot-starter-security-oauth2-authorization-server` |
 | `apps/web` | TypeScript, Next.js 16, pnpm via corepack |
-| `services/mcp` | TypeScript with no build step (Node runs it directly), `@modelcontextprotocol/sdk`, Streamable HTTP. We add `@modelcontextprotocol/ext-apps` (screens in chat) with the first screen |
+| `services/mcp` | Java 25, Spring Boot 4.2.1, official MCP Java SDK 2.2.1 (`mcp-core`, `mcp-json-jackson3`), stateless Streamable HTTP at `/mcp`. Screens in chat (MCP Apps) are `ui://` resources the server registers itself, starting with the first screen |
 | `apps/ios` | SwiftUI, Xcode 27, iOS 26+ |
 | Data | PostgreSQL 18, Redis, S3-compatible storage for photos (product UNKNOWN) |
 | Tests | JUnit, Testcontainers 2.0.5 for integration tests |
@@ -37,7 +37,7 @@ C4Container
     System_Ext(llm, "LLM API", "Model for PLATFORM_AI")
     Container(web, "apps/web", "Next.js", "Invitation and the whole game path in the browser")
     Container(ios, "apps/ios", "SwiftUI", "Native client")
-    Container(mcp, "services/mcp", "TypeScript", "Game in chat, OWN_AI")
+    Container(mcp, "services/mcp", "Spring Boot, MCP Java SDK", "Game in chat, OWN_AI")
     Container(identity, "services/identity", "Spring Boot", "Accounts, guests, OAuth")
     Container(core, "services/core", "Spring Boot, Spring Modulith", "Seven game contexts")
     ContainerDb(identitydb, "identity db", "PostgreSQL", "Accounts, guests, sessions")
@@ -94,7 +94,7 @@ In the skeleton the modules are empty: `package-info.java` and `README.md`. Laye
 - **Database access:** Spring Data JDBC. Foreign keys between context schemas are forbidden; links are by ID only.
 - **Migrations:** Flyway, `src/main/resources/db/migration/V<NNN>__<verb>_<entity>.sql`, one sequence per service. Flyway Community has no undo: only up goes into the live folder, and a down file with the same name lives in `src/test/resources/db/down/`; an integration test checks it.
 - **Tests:** domain rules without Spring, database or HTTP. Integration tests have the `integration` tag and use Testcontainers.
-- **API:** the spec lives in `contracts/openapi/`; TypeScript and Swift clients are generated from it.
+- **API:** the spec lives in `contracts/openapi/`; TypeScript, Swift and, for MCP, Java clients are generated from it.
 - **Secrets:** only `.env`; names without values in `.env.example`.
 
 ## Datastores

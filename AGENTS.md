@@ -4,7 +4,7 @@ A game of goals and rewards. What we build: see README.md. Boundaries, events an
 
 ## Stack
 
-- Monorepo. `services/identity` and `services/core`: Java 25, Spring Boot 4, Maven Wrapper. `services/mcp` and `apps/web`: TypeScript, pnpm; web on Next.js. `apps/ios`: SwiftUI. `contracts/`: OpenAPI and event schemas.
+- Monorepo. `services/identity`, `services/core` and `services/mcp`: Java 25, Spring Boot 4, Maven Wrapper; mcp on the official MCP Java SDK (ADR 0010). `apps/web`: TypeScript, pnpm, Next.js. `apps/ios`: SwiftUI. `contracts/`: OpenAPI and event schemas.
 - `services/core` is a modular monolith: one module per bounded context from docs/bc-map.md, except Identity. A machine checks the boundaries (Spring Modulith and ArchUnit), not just this file.
 - PostgreSQL for everything that must be stored: a separate database per service, a separate schema per context in core. Flyway migrations.
 - Redis only for cache, limits and queues. Data that must not be lost goes to Postgres first.

@@ -10,7 +10,7 @@ ticket: n/a
 
 # 0008 — Write services in Java and Spring Boot, web and MCP in TypeScript, iOS in SwiftUI
 
-- **Status:** Accepted
+- **Status:** Accepted; the MCP part is superseded by [0010](0010-write-mcp-server-in-java.md): MCP is written in Java
 - **Date:** 2026-12-21
 - **Deciders:** Serhii Skytyba
 

@@ -32,7 +32,7 @@ Invitations are opened from a messenger without the app, and some players use An
 
 ## Decision outcome
 
-**Chosen:** Next.js, MCP in TypeScript and SwiftUI. Order: web, MCP, iOS. Rules stay in core; clients are generated from OpenAPI.
+**Chosen:** Next.js, MCP in TypeScript and SwiftUI. Order: web, MCP, iOS. Rules stay in core; clients are generated from OpenAPI. MCP is later moved to Java by [ADR 0010](0010-write-mcp-server-in-java.md); the client roles do not change.
 
 ## Consequences
 

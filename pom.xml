@@ -19,12 +19,14 @@
     <modules>
         <module>services/core</module>
         <module>services/identity</module>
+        <module>services/mcp</module>
     </modules>
 
     <properties>
         <java.version>25</java.version>
         <spring-modulith.version>2.2.0</spring-modulith.version>
         <archunit.version>1.5.1</archunit.version>
+        <mcp-sdk.version>2.2.1</mcp-sdk.version>
         <!-- Integration tests need Docker; only `make test-integration` runs them. -->
         <excludedGroups>integration</excludedGroups>
     </properties>
@@ -35,6 +37,13 @@
                 <groupId>org.springframework.modulith</groupId>
                 <artifactId>spring-modulith-bom</artifactId>
                 <version>${spring-modulith.version}</version>
+                <type>pom</type>
+                <scope>import</scope>
+            </dependency>
+            <dependency>
+                <groupId>io.modelcontextprotocol.sdk</groupId>
+                <artifactId>mcp-bom</artifactId>
+                <version>${mcp-sdk.version}</version>
                 <type>pom</type>
                 <scope>import</scope>
             </dependency>

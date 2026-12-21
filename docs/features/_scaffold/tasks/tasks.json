@@ -112,7 +112,7 @@
       "dod": "a smoke test connects with an MCP client and gets a tool list with a single `ping`; no database and no business rules",
       "files_hint": [
         "services/mcp/",
-        "pnpm-lock.yaml",
+        "pom.xml",
         "Makefile"
       ]
     },
