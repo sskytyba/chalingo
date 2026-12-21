@@ -164,16 +164,16 @@
     },
     {
       "id": "S11",
-      "title": "Reconcile CLAUDE.md and the map with the finished skeleton",
+      "title": "Reconcile AGENTS.md and the map with the finished skeleton",
       "layer": "scaffold",
       "deps": [
         "S9",
         "S10"
       ],
       "acs": [],
-      "dod": "all commands and paths from CLAUDE.md and architecture-map.md exist; CLAUDE.md is not overwritten, discrepancies are fixed in place; `reflects_commit` is updated",
+      "dod": "all commands and paths from AGENTS.md and architecture-map.md exist; AGENTS.md is not overwritten, discrepancies are fixed in place; `reflects_commit` is updated",
       "files_hint": [
-        "CLAUDE.md",
+        "AGENTS.md",
         "docs/architecture-map.md"
       ]
     }

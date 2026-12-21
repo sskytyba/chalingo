@@ -20,7 +20,7 @@ The monorepo holds two backend services, web, an MCP server and an iOS app (ADR 
 
 ## Decision drivers
 
-- Java 25 and Spring Boot 4 are set in CLAUDE.md.
+- Java 25 and Spring Boot 4 are set in AGENTS.md.
 - Module boundaries and sign-in rely on Spring Modulith and Spring Authorization Server (ADR 0002, 0005).
 - The invitation page is rendered on the server, and screens in chat need MCP Apps.
 - iOS needs the camera, QR and animations.

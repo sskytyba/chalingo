@@ -20,7 +20,7 @@ Core contexts cannot import each other, except for terms from Challenges. A list
 
 ## Decision drivers
 
-- A machine must check the boundaries (CLAUDE.md).
+- A machine must check the boundaries (AGENTS.md).
 - An event must not get lost after an application crash.
 - A direct import of another context is forbidden.
 

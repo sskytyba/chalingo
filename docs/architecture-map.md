@@ -135,4 +135,4 @@ There are no screens yet.
 
 ## Reconciliation with the authored docs
 
-`AGENTS.md` (imported by `CLAUDE.md`) and `docs/bc-map.md` are authoritative. On 2026-12-21 they were updated with the owner's consent: two backend services instead of one monolith, Billing added, three judge kinds, `AppealRequested` and the `ParticipationStarted` → Judging link. There are no discrepancies with the map.
+`AGENTS.md` and `docs/bc-map.md` are authoritative. On 2026-12-21 they were updated with the owner's consent: two backend services instead of one monolith, Billing added, three judge kinds, `AppealRequested` and the `ParticipationStarted` → Judging link. There are no discrepancies with the map.

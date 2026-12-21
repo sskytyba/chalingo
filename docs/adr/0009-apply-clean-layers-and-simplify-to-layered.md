@@ -22,7 +22,7 @@ ticket: n/a
 
 - Participation and Judging rules are tested without a database or HTTP.
 - The AI model and photo storage in Judging will change.
-- Simple contexts are not made more complex (CLAUDE.md).
+- Simple contexts are not made more complex (AGENTS.md).
 - A machine must check the dependency direction.
 
 ## Considered options
