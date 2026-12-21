@@ -29,6 +29,7 @@ If a command fails, the task is not done.
 - Services do not read another service's database. Events between services go through an outbox in Postgres and Redis Streams; the handler must survive a retry.
 - MCP, web and iOS are equal API clients. There are no business rules in the clients or in `services/mcp`.
 - Context structure from docs/bc-map.md: Participation and Judging have domain/app/infra, the rest handler/service/repo. Do not overcomplicate simple contexts.
+- No comments in code, except ones that give information the code itself does not make obvious: why, a constraint, a workaround. Do not restate what the code does.
 - Cover new behavior with a test. Test Participation and Judging rules without a database or HTTP.
 - Secrets only in `.env`, which does not go into git. Add new variables to `.env.example` without values.
 - English is the only language for every file in the repo: code, comments, docs, ADRs, commit messages. The only exception is locale and translation files (UI strings in other languages).
