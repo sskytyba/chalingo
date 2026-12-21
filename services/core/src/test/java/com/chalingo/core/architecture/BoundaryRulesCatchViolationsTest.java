@@ -11,7 +11,6 @@ import org.junit.jupiter.api.Tag;
 import org.junit.jupiter.api.Test;
 import org.springframework.modulith.core.ApplicationModules;
 
-/** Proves on deliberate violations in `com.chalingo.fixtures` that the rules actually fire. */
 @Tag("architecture")
 class BoundaryRulesCatchViolationsTest {
 

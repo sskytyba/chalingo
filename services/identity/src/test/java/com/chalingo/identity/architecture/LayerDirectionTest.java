@@ -8,7 +8,7 @@ import com.tngtech.archunit.core.importer.ImportOption;
 import org.junit.jupiter.api.Tag;
 import org.junit.jupiter.api.Test;
 
-/** handler → service → repo, ADR 0009. Run by `make lint`. */
+/** Rules from ADR 0009, run by `make lint`. */
 @Tag("architecture")
 class LayerDirectionTest {
 

@@ -2,7 +2,6 @@ import { readdirSync, readFileSync } from "node:fs";
 import { Ajv2020 } from "ajv/dist/2020.js";
 import addFormats from "ajv-formats";
 
-// Every event schema must be valid JSON Schema 2020-12 and require eventId.
 const directory = new URL("events/", import.meta.url);
 const ajv = new Ajv2020({ strict: true });
 addFormats.default(ajv);

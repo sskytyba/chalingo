@@ -15,7 +15,6 @@ import org.testcontainers.junit.jupiter.Container;
 import org.testcontainers.junit.jupiter.Testcontainers;
 import org.testcontainers.postgresql.PostgreSQLContainer;
 
-/** Every migration in db/migration has a down file with the same name in db/down (test resources). */
 @Tag("integration")
 @Testcontainers
 class MigrationsTest {

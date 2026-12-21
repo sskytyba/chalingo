@@ -10,7 +10,7 @@ import org.springframework.boot.web.servlet.ServletRegistrationBean;
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
 
-/** MCP over Streamable HTTP at /mcp, stateless: core holds the game state. */
+/** Stateless: core holds the game state. */
 @Configuration(proxyBeanMethods = false)
 class McpServerConfig {
 
@@ -26,7 +26,6 @@ class McpServerConfig {
         return new ServletRegistrationBean<>(transport, ENDPOINT);
     }
 
-    /** Every {@link SyncToolSpecification} bean becomes a tool. */
     @Bean(destroyMethod = "close")
     McpStatelessSyncServer mcpServer(HttpServletStatelessServerTransport transport, List<SyncToolSpecification> tools) {
         return McpServer.sync(transport)

@@ -1,4 +1,3 @@
-/** Notifications and reminders. */
 @ApplicationModule(allowedDependencies = "shared")
 package com.chalingo.core.notifications;
 

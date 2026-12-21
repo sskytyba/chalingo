@@ -1,9 +1,8 @@
 -include .env
 
-# core, identity and mcp build in parallel. Test logs are in target/surefire-reports.
+# Test logs go to target/surefire-reports.
 MVN := ./mvnw -B -ntp -T 3 -Dmaven.test.redirectTestOutputToFile=true
 PNPM := corepack pnpm
-# Independent parts run at the same time.
 PARALLEL = @$(MAKE) --no-print-directory -j4
 
 export NEXT_TELEMETRY_DISABLED := 1
@@ -25,7 +24,7 @@ endif
 	test test-unit test-integration test-java test-java-unit test-web test-ios \
 	lint lint-java lint-web lint-contracts ci
 
-## Run. Ctrl+C stops the apps, `make down` stops the containers.
+# Ctrl+C stops the apps, `make down` stops the containers.
 
 dev: dev-infra node_modules/.modules.yaml
 	$(PARALLEL) dev-core dev-identity dev-web dev-mcp
@@ -44,9 +43,6 @@ dev-web:
 down:
 	docker compose down
 
-## Tests
-
-# All tests except iOS: unit and integration.
 test: node_modules/.modules.yaml
 	$(PARALLEL) test-java test-web
 
@@ -77,8 +73,6 @@ test-web: node_modules/.modules.yaml
 # Not part of `make test`: needs Xcode and a simulator.
 test-ios:
 	apps/ios/test.sh
-
-## Checks
 
 lint: node_modules/.modules.yaml
 	$(PARALLEL) lint-java lint-web lint-contracts

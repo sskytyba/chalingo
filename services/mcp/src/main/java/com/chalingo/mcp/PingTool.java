@@ -9,7 +9,7 @@ import java.util.Map;
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
 
-/** Checks that the server responds; the first real tools replace it. */
+/** Temporary: the first real tools replace it. */
 @Configuration(proxyBeanMethods = false)
 class PingTool {
 

@@ -1,4 +1,3 @@
-/** Reward content, reveal, handover. */
 @ApplicationModule(allowedDependencies = "shared")
 package com.chalingo.core.rewards;
 

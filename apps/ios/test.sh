@@ -1,5 +1,4 @@
 #!/bin/sh
-# Builds the app and runs the smoke test on the first available iPhone simulator.
 set -eu
 cd "$(dirname "$0")"
 
