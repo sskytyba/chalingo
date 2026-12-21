@@ -1,0 +1,36 @@
+# Local infrastructure for `make dev`. Ports are open to this machine only.
+services:
+  postgres:
+    image: postgres:18.6-alpine
+    environment:
+      POSTGRES_USER: chalingo
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?set POSTGRES_PASSWORD in .env}
+      POSTGRES_DB: core
+    ports:
+      - "127.0.0.1:5432:5432"
+    configs:
+      - source: create-identity-db
+        target: /docker-entrypoint-initdb.d/create-identity-db.sql
+    volumes:
+      - postgres-data:/var/lib/postgresql
+    healthcheck:
+      # Over TCP: during init the temporary server listens on the socket only.
+      test: ["CMD", "pg_isready", "-h", "127.0.0.1", "-U", "chalingo", "-d", "identity"]
+      interval: 2s
+      retries: 30
+
+  redis:
+    image: redis:8-alpine
+    ports:
+      - "127.0.0.1:6379:6379"
+    healthcheck:
+      test: ["CMD", "redis-cli", "ping"]
+      interval: 2s
+      retries: 30
+
+configs:
+  create-identity-db:
+    content: CREATE DATABASE identity;
+
+volumes:
+  postgres-data:

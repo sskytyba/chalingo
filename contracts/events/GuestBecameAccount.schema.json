@@ -1,0 +1,16 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "GuestBecameAccount",
+  "description": "A guest created an account. Identity → Participation. The first feature that publishes the event adds the other fields.",
+  "type": "object",
+  "properties": {
+    "eventId": {
+      "type": "string",
+      "format": "uuid",
+      "description": "UUIDv7. The consumer drops duplicates by it."
+    }
+  },
+  "required": [
+    "eventId"
+  ]
+}

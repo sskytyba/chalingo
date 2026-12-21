@@ -1,0 +1,32 @@
+# IDE
+.idea/
+*.iml
+.DS_Store
+
+# Claude Code local state
+.claude/.cc-writes
+.claude/settings.local.json
+Claude outputs/
+
+# Secrets
+.env
+.env.*
+!.env.example
+
+# Build
+build/
+target/
+.gradle/
+out/
+
+# Node
+node_modules/
+.next/
+next-env.d.ts
+*.tsbuildinfo
+
+# Xcode
+xcuserdata/
+
+# Course homework (not part of the product)
+/homework/

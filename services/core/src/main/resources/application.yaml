@@ -1,0 +1,16 @@
+spring:
+  application:
+    name: core
+  datasource:
+    url: jdbc:postgresql://${POSTGRES_HOST:localhost}:5432/core
+    username: chalingo
+    password: ${POSTGRES_PASSWORD}
+  data:
+    redis:
+      host: ${REDIS_HOST:localhost}
+      # Redis is not an entity store; entities live in Postgres.
+      repositories:
+        enabled: false
+
+server:
+  port: 8080

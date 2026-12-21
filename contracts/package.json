@@ -1,0 +1,13 @@
+{
+  "name": "contracts",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "lint": "redocly lint openapi/core.yaml && node check-events.ts"
+  },
+  "devDependencies": {
+    "@redocly/cli": "2.97.0",
+    "ajv": "8.20.0",
+    "ajv-formats": "3.0.1"
+  }
+}

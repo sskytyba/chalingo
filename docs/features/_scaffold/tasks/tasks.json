@@ -1,0 +1,181 @@
+{
+  "slug": "_scaffold",
+  "tasks": [
+    {
+      "id": "S1",
+      "title": "Create the monorepo root, Maven Wrapper and empty core and identity applications",
+      "layer": "scaffold",
+      "deps": [],
+      "acs": [],
+      "dod": "`./mvnw -q verify` builds both applications on Java 25, `make test-unit` passes",
+      "files_hint": [
+        "pom.xml",
+        "mvnw",
+        ".mvn/",
+        "Makefile",
+        "services/core/pom.xml",
+        "services/core/src/main/",
+        "services/identity/pom.xml",
+        "services/identity/src/main/",
+        ".gitignore"
+      ]
+    },
+    {
+      "id": "S2",
+      "title": "Create the seven empty core modules and shared, and the boundary check",
+      "layer": "scaffold",
+      "deps": [
+        "S1"
+      ],
+      "acs": [],
+      "dod": "`make lint` passes and fails on a test violation: an import of another context, domain depending on infra, and repo depending on handler; verified that Modulith 2.2.0 works with Boot 4.2.1",
+      "files_hint": [
+        "services/core/src/main/java/com/chalingo/core/",
+        "services/core/src/test/java/com/chalingo/core/architecture/",
+        "Makefile"
+      ]
+    },
+    {
+      "id": "S3",
+      "title": "Add local Postgres and Redis and `make dev`",
+      "layer": "scaffold",
+      "deps": [
+        "S1"
+      ],
+      "acs": [],
+      "dod": "`make dev` starts Postgres with the core and identity databases, Redis and both services; `/actuator/health` of both returns UP; `.env.example` has no secret values",
+      "files_hint": [
+        "compose.yaml",
+        ".env.example",
+        "Makefile",
+        "services/core/src/main/resources/application.yaml",
+        "services/identity/src/main/resources/application.yaml"
+      ]
+    },
+    {
+      "id": "S4",
+      "title": "Wire up Flyway, context schemas and the event log",
+      "layer": "scaffold",
+      "deps": [
+        "S2",
+        "S3"
+      ],
+      "acs": [],
+      "dod": "an integration test on an empty Postgres applies the migrations of both services, a repeat run changes nothing, the check down removes what was created; after migrations there are seven schemas and an event log table",
+      "files_hint": [
+        "services/core/src/main/resources/db/migration/",
+        "services/identity/src/main/resources/db/migration/",
+        "services/core/pom.xml",
+        "services/identity/pom.xml"
+      ]
+    },
+    {
+      "id": "S5",
+      "title": "Add integration startup smoke tests",
+      "layer": "scaffold",
+      "deps": [
+        "S4"
+      ],
+      "acs": [],
+      "dod": "`make test-integration` starts core and identity with Testcontainers Postgres and Redis, both health UP; `make test` runs unit and integration",
+      "files_hint": [
+        "services/core/src/test/java/com/chalingo/core/smoke/",
+        "services/identity/src/test/java/com/chalingo/identity/smoke/",
+        "Makefile"
+      ]
+    },
+    {
+      "id": "S6",
+      "title": "Create an empty Next.js web app and pnpm workspace",
+      "layer": "scaffold",
+      "deps": [
+        "S1"
+      ],
+      "acs": [],
+      "dod": "`pnpm --filter web build` passes, a smoke test gets the home page with status 200; no design system or component library added",
+      "files_hint": [
+        "package.json",
+        "pnpm-workspace.yaml",
+        "pnpm-lock.yaml",
+        "apps/web/",
+        "Makefile"
+      ]
+    },
+    {
+      "id": "S7",
+      "title": "Create an empty MCP server",
+      "layer": "scaffold",
+      "deps": [
+        "S6"
+      ],
+      "acs": [],
+      "dod": "a smoke test connects with an MCP client and gets a tool list with a single `ping`; no database and no business rules",
+      "files_hint": [
+        "services/mcp/",
+        "pnpm-lock.yaml",
+        "Makefile"
+      ]
+    },
+    {
+      "id": "S8",
+      "title": "Create the contracts folder with OpenAPI and event schemas",
+      "layer": "scaffold",
+      "deps": [
+        "S6"
+      ],
+      "acs": [],
+      "dod": "`make lint` validates an empty OpenAPI 3.1 and the `GuestBecameAccount` and `UserBlocked` schemas with a required `eventId`",
+      "files_hint": [
+        "contracts/",
+        "package.json",
+        "pnpm-lock.yaml",
+        "Makefile"
+      ]
+    },
+    {
+      "id": "S9",
+      "title": "Add `make ci` and wire up all checks",
+      "layer": "scaffold",
+      "deps": [
+        "S5",
+        "S7",
+        "S8"
+      ],
+      "acs": [],
+      "dod": "`make ci` from a clean clone builds the Java and TypeScript parts, runs lint and all tests; a CI file is added only if the git hosting is already known, otherwise the report says so",
+      "files_hint": [
+        "Makefile",
+        "README.md"
+      ]
+    },
+    {
+      "id": "S10",
+      "title": "Create an empty iOS app",
+      "layer": "scaffold",
+      "deps": [
+        "S1"
+      ],
+      "acs": [],
+      "dod": "`make test-ios` builds the app and passes a launch smoke test in the simulator; the target is not part of `make test` because it needs Xcode",
+      "files_hint": [
+        "apps/ios/",
+        "Makefile"
+      ]
+    },
+    {
+      "id": "S11",
+      "title": "Reconcile CLAUDE.md and the map with the finished skeleton",
+      "layer": "scaffold",
+      "deps": [
+        "S9",
+        "S10"
+      ],
+      "acs": [],
+      "dod": "all commands and paths from CLAUDE.md and architecture-map.md exist; CLAUDE.md is not overwritten, discrepancies are fixed in place; `reflects_commit` is updated",
+      "files_hint": [
+        "CLAUDE.md",
+        "docs/architecture-map.md"
+      ]
+    }
+  ]
+}
